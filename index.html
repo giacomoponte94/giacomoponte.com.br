@@ -129,9 +129,7 @@ h2{font:400 clamp(40px,8vw,72px)/.95 var(--f-display);letter-spacing:.01em;text-
 .plan li::before{content:'';position:absolute;left:0;top:.72em;width:12px;height:1.5px;background:var(--accent)}
 .plan.hot summary{background:linear-gradient(90deg,rgba(45,140,212,.14),transparent 80%);margin-inline:calc(-1 * var(--s4));padding-inline:var(--s4)}
 .online{margin-top:var(--s8);background:var(--navy-2);border-radius:6px;overflow:hidden;display:grid}
-.online .ph{aspect-ratio:16/10;overflow:hidden;background:radial-gradient(circle at 50% 70%,#1d4568,var(--navy-3))}
-.online .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 15%}
-.online .tx{padding:var(--s6) var(--s5)}
+.online .tx{padding:var(--s6) var(--s5);max-width:720px}
 .online h3{font:400 clamp(36px,7vw,52px)/1 var(--f-display);margin-bottom:var(--s3)}
 .online p{color:var(--text-2);margin-bottom:var(--s4)}
 .online ul{list-style:none;display:grid;gap:var(--s2);margin-bottom:var(--s5)}
@@ -174,8 +172,6 @@ footer{background:var(--navy-3);border-top:1px solid var(--rule);padding-block:v
 @media (min-width:760px){
   .creds li{grid-template-columns:200px minmax(0,1fr);gap:var(--s5)}
   .nums{grid-template-columns:repeat(4,minmax(0,1fr))}
-  .online{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
-  .online .ph{aspect-ratio:auto;min-height:100%}
   .online .tx{padding:var(--s7)}
   footer{padding-bottom:var(--s7)}
   .foot{grid-template-columns:auto 1fr;align-items:center}
@@ -283,7 +279,6 @@ footer{background:var(--navy-3);border-top:1px solid var(--rule);padding-block:v
     <p class="duo"><strong>Modalidade Duo:</strong> qualquer plano presencial pode ser feito com um amigo, parceiro ou familiar. Custo reduzido, mesma atenção.</p>
 
     <article class="online" id="online">
-      <div class="ph"><img src="retrato-capa-recorte.webp" alt="" width="900" height="900" loading="lazy"></div>
       <div class="tx">
         <p class="label">Consultoria online</p>
         <h3>Seu treino, onde você estiver.</h3>

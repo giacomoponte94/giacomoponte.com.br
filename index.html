@@ -106,12 +106,18 @@ h2{font:400 clamp(40px,8vw,72px)/1 var(--f-display);text-transform:uppercase;tex
 /* ===== CAPA (HERO) ===== */
 
 /* ===== CAPA (HERO) ===== */
-.hero{position:relative;min-height:92svh;display:grid;align-items:end;background:var(--navy-3);overflow:hidden}
-.hero-photo{position:absolute;inset:0}
+.hero{position:relative;background:var(--navy-3);overflow:hidden}
+.hero-photo{position:relative;aspect-ratio:4/5;max-height:72svh;width:100%}
 .hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
-.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--navy-3) 6%,rgba(11,21,32,.6) 45%,rgba(11,21,32,.15) 80%)}
-.hero-text{position:relative;z-index:2;padding-block:120px var(--s7)}
-.hero h1{font:400 clamp(56px,13vw,140px)/.98 var(--f-display);text-transform:uppercase;max-width:11ch}
+.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(11,21,32,.45) 0,transparent 18%,transparent 70%,var(--navy-3) 100%)}
+.hero-text{position:relative;z-index:2;padding-block:var(--s5) var(--s7)}
+@media (min-width:1000px){
+  .hero{min-height:92svh;display:grid;align-items:center}
+  .hero-photo{position:absolute;inset:0 0 0 38%;aspect-ratio:auto;max-height:none}
+  .hero-photo::after{background:linear-gradient(to right,var(--navy-3) 0,rgba(11,21,32,.4) 25%,transparent 55%),linear-gradient(to top,var(--navy-3) 0,transparent 25%)}
+  .hero-text{margin-inline:0;padding:140px max(5vw,var(--s5)) var(--s8)}
+}
+.hero h1{font:400 clamp(56px,13vw,140px)/1.06 var(--f-display);text-transform:uppercase;max-width:11ch}
 .hero .pitch{font-size:18px;line-height:1.55;color:var(--text-2);max-width:40ch;margin-top:var(--s5)}
 .hero .sig{font-size:15px;font-weight:700;color:var(--sky);margin-top:var(--s5)}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
@@ -133,7 +139,6 @@ h2{font:400 clamp(40px,8vw,72px)/1 var(--f-display);text-transform:uppercase;tex
 /* ===== FAIXA CREME (CITAÇÃO + NÚMEROS) ===== */
 .cream{background:var(--cream);color:var(--ink);padding-block:var(--s9)}
 .quote{font:400 clamp(48px,11vw,112px)/1.02 var(--f-display);text-wrap:balance}
-.quote-by{font-size:15px;font-weight:600;color:var(--ink-2);margin-top:var(--s5)}
 .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);margin-top:var(--s8);border-top:1px solid var(--rule-ink);padding-top:var(--s6)}
 .nums .n{font:400 clamp(56px,12vw,88px)/.9 var(--f-display);color:var(--ink)}
 .nums .l{font-size:15px;font-weight:600;color:var(--ink-2);margin-top:var(--s2);line-height:1.4}
@@ -276,7 +281,6 @@ footer{background:var(--navy-3);border-top:1px solid var(--rule);padding-block:v
 <section class="cream" aria-label="Filosofia de trabalho">
   <div class="wrap">
     <p class="quote">Não existe atalho.<br>Existe método.</p>
-    <p class="quote-by">Giácomo Ponte</p>
     <div class="nums">
       <div><p class="n">20</p><p class="l">anos de vivência com musculação</p></div>
       <div><p class="n">100+</p><p class="l">alunos atendidos</p></div>

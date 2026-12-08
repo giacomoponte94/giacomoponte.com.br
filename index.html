@@ -117,7 +117,8 @@ h2{font:400 clamp(40px,8vw,72px)/1 var(--f-display);text-transform:uppercase;tex
   .hero-photo::after{background:linear-gradient(to right,var(--navy-3) 0,rgba(11,21,32,.4) 25%,transparent 55%),linear-gradient(to top,var(--navy-3) 0,transparent 25%)}
   .hero-text{margin-inline:0;padding:140px max(5vw,var(--s5)) var(--s8)}
 }
-.hero h1{font:400 clamp(56px,13vw,140px)/1.06 var(--f-display);text-transform:uppercase;max-width:11ch}
+.hero h1{font:400 clamp(40px,12.5vw,120px)/1.06 var(--f-display);text-transform:uppercase}
+.hero h1 span{display:block;white-space:nowrap}
 .hero .pitch{font-size:18px;line-height:1.55;color:var(--text-2);max-width:40ch;margin-top:var(--s5)}
 .hero .sig{font-size:15px;font-weight:700;color:var(--sky);margin-top:var(--s5)}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
@@ -249,7 +250,7 @@ footer{background:var(--navy-3);border-top:1px solid var(--rule);padding-block:v
 <section class="hero" id="inicio">
   <figure class="hero-photo"><img src="retrato-capa.webp" alt="Giácomo Ponte sorrindo, de camisa polo cinza com o logo GP" width="900" height="900" fetchpriority="high"></figure>
   <div class="hero-text wrap">
-    <h1>Mais músculo. Menos achismo.</h1>
+    <h1><span>Mais músculo.</span> <span>Menos achismo.</span></h1>
     <p class="pitch">Treino individualizado para hipertrofia e emagrecimento, com alguém ao seu lado corrigindo cada repetição. Presencial em Fortaleza ou online.</p>
     <p class="sig">Giácomo Ponte, personal trainer em Fortaleza (CREF 017390-G/CE)</p>
     <div class="ctas">

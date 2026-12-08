@@ -47,12 +47,12 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='16' fill='%23111D29'/><text y='72' x='50' text-anchor='middle' font-size='60' font-family='Arial' font-weight='bold' fill='%232D8CD4'>G</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Raleway:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: sóbrio, confiante, editorial de revista de esporte.
    IDEA: a página se comporta como uma matéria de revista sobre o treinador: foto grande, título forte, colunas calmas.
-   PICTURE: o retrato real em tela cheia no topo; o nome assenta sobre a foto.
-   COLOUR and TYPE: navy da marca + faixa creme + azul de destaque; Bebas Neue (títulos) + Raleway (texto).
+   PICTURE: o retrato real ocupa a tela inteira; a promessa assenta sobre a foto, o nome assina embaixo.
+   COLOUR and TYPE: navy da marca + faixa creme + azul-céu de destaque; Anton (títulos, caixa alta) + Manrope (texto).
    LAYOUT: celular primeiro, uma coluna; no computador, foto à esquerda e texto à direita, colunas largas. */
 
 /* ===== TOKENS (único lugar com cores, fontes e espaços) ===== */
@@ -62,9 +62,9 @@
   --cream:#ECE6DA; --ink:#0A1420; --ink-2:#3A4A5E;
   --accent:#2D8CD4; --accent-l:#6CB6F0; --accent-d:#0D4A7F; --btn:#0A6FC0; --btn-h:#1A85DC;
   --text:#F0EDE8; --text-2:rgba(240,237,232,.78); --rule:rgba(240,237,232,.14); --rule-ink:rgba(10,20,32,.16);
-  --wa:#25D366; --flag:#F2C94C;
-  --f-display:'Bebas Neue',Impact,'Arial Narrow',sans-serif;
-  --f-text:'Raleway',system-ui,-apple-system,sans-serif;
+  --wa:#25D366; --wa-ink:#06210F; --sky:#7FC0F2; --flag:#F2C94C;
+  --f-display:'Anton',Impact,'Arial Narrow',sans-serif;
+  --f-text:'Manrope',system-ui,-apple-system,sans-serif;
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px; --s7:48px; --s8:64px; --s9:96px;
   --wrap:1180px; --tap:48px;
 }
@@ -75,8 +75,7 @@ img{display:block;max-width:100%;height:auto}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--accent-l);outline-offset:3px;border-radius:2px}
 .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:max(5vw,var(--s5))}
-.label{font-size:13px;font-weight:700;color:var(--accent-l);letter-spacing:.04em;margin-bottom:var(--s4)}
-h2{font:400 clamp(40px,8vw,72px)/.95 var(--f-display);letter-spacing:.01em;text-wrap:balance}
+h2{font:400 clamp(40px,8vw,72px)/1 var(--f-display);text-transform:uppercase;text-wrap:balance}
 .flag{display:inline-block;font:700 12px/1.4 var(--f-text);color:var(--ink);background:var(--flag);padding:2px 8px;border-radius:3px;vertical-align:middle;margin-left:6px}
 
 /* ===== BOTÕES ===== */
@@ -105,23 +104,25 @@ h2{font:400 clamp(40px,8vw,72px)/.95 var(--f-display);letter-spacing:.01em;text-
 .sheet .btn{margin-top:var(--s6);font:700 15px/1 var(--f-text)}
 
 /* ===== CAPA (HERO) ===== */
-.hero{position:relative;background:var(--navy-3)}
-.hero-photo{position:relative;aspect-ratio:4/5;max-height:78svh;width:100%;overflow:hidden}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
-.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(11,21,32,.35) 0,transparent 20%,transparent 38%,rgba(11,21,32,.72) 62%,var(--navy-3) 92%)}
-.hero-text{position:relative;z-index:2;margin-top:-28vw;padding-bottom:var(--s7)}
-.hero h1{font:400 clamp(64px,19vw,148px)/.86 var(--f-display);letter-spacing:.005em}
-.hero h1 span{display:block}
-.hero .role{font-size:15px;font-weight:600;color:var(--accent-l);margin:var(--s4) 0 var(--s3)}
-.hero .pitch{font-size:18px;line-height:1.55;color:var(--text-2);max-width:30ch}
-.hero .pitch strong{color:var(--text);font-weight:600}
+
+/* ===== CAPA (HERO) ===== */
+.hero{position:relative;min-height:92svh;display:grid;align-items:end;background:var(--navy-3);overflow:hidden}
+.hero-photo{position:absolute;inset:0}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.hero-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(to top,var(--navy-3) 6%,rgba(11,21,32,.6) 45%,rgba(11,21,32,.15) 80%)}
+.hero-text{position:relative;z-index:2;padding-block:120px var(--s7)}
+.hero h1{font:400 clamp(56px,13vw,140px)/.98 var(--f-display);text-transform:uppercase;max-width:11ch}
+.hero .pitch{font-size:18px;line-height:1.55;color:var(--text-2);max-width:40ch;margin-top:var(--s5)}
+.hero .sig{font-size:15px;font-weight:700;color:var(--sky);margin-top:var(--s5)}
 .hero .ctas{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s5)}
-.hero .ctas .btn{flex:1 1 220px}
+.hero .ctas .btn{flex:0 1 auto}
+.btn-wa{background:var(--wa);color:var(--wa-ink);border-radius:999px}
+.btn-wa:hover{background:#3BE07A}
+.hero .btn-line{border-radius:999px}
 
 /* ===== SOBRE ===== */
 .about{padding-block:var(--s9) var(--s8)}
 .about .intro{font-size:clamp(20px,3.4vw,26px);line-height:1.5;font-weight:500;margin-top:var(--s5);max-width:34ch;text-wrap:pretty}
-.about .intro em{font-style:normal;color:var(--accent-l)}
 .about .body{color:var(--text-2);margin-top:var(--s5);max-width:62ch}
 .creds{list-style:none;margin-top:var(--s7);border-top:1px solid var(--rule)}
 .creds li{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s1);padding:var(--s5) 0;border-bottom:1px solid var(--rule)}
@@ -131,12 +132,10 @@ h2{font:400 clamp(40px,8vw,72px)/.95 var(--f-display);letter-spacing:.01em;text-
 
 /* ===== FAIXA CREME (CITAÇÃO + NÚMEROS) ===== */
 .cream{background:var(--cream);color:var(--ink);padding-block:var(--s9)}
-.quote{font:400 clamp(48px,11vw,112px)/.92 var(--f-display);text-wrap:balance}
-.quote em{font-style:normal;color:var(--accent-d)}
+.quote{font:400 clamp(48px,11vw,112px)/1.02 var(--f-display);text-wrap:balance}
 .quote-by{font-size:15px;font-weight:600;color:var(--ink-2);margin-top:var(--s5)}
 .nums{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s5);margin-top:var(--s8);border-top:1px solid var(--rule-ink);padding-top:var(--s6)}
 .nums .n{font:400 clamp(56px,12vw,88px)/.9 var(--f-display);color:var(--ink)}
-.nums .n em{font-style:normal;color:var(--accent-d)}
 .nums .l{font-size:15px;font-weight:600;color:var(--ink-2);margin-top:var(--s2);line-height:1.4}
 
 /* ===== PLANOS ===== */
@@ -147,21 +146,25 @@ h2{font:400 clamp(40px,8vw,72px)/.95 var(--f-display);letter-spacing:.01em;text-
 .seg button[aria-pressed=true]{background:var(--accent);color:#fff}
 .seg-note{font-size:15px;color:var(--text-2);margin-top:var(--s3);min-height:1.6em}
 .plan-list{margin-top:var(--s6);border-top:1px solid var(--rule)}
-.plan{border-bottom:1px solid var(--rule)}
-.plan summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto 28px;align-items:center;gap:var(--s3);padding:var(--s5) 0;cursor:pointer;min-height:var(--tap)}
-.plan summary::-webkit-details-marker{display:none}
-.plan .nm{font:400 clamp(32px,7vw,44px)/1 var(--f-display);letter-spacing:.01em}
-.plan .sub{display:block;font:500 15px/1.4 var(--f-text);color:var(--text-2);margin-top:var(--s1);letter-spacing:0}
-.plan .fq{font-size:15px;font-weight:700;color:var(--accent-l);white-space:nowrap}
-.plan .chev{width:28px;height:28px;border:1.5px solid var(--rule);border-radius:50%;display:grid;place-content:center;transition:transform .25s}
-.plan .chev::before{content:'';width:8px;height:8px;border-right:2px solid var(--text);border-bottom:2px solid var(--text);transform:translateY(-2px) rotate(45deg)}
 .plan[open] .chev{transform:rotate(180deg)}
-.plan .tag{display:inline-block;font:700 12px/1 var(--f-text);background:var(--accent);color:#fff;padding:5px 8px;border-radius:3px;margin-left:var(--s2);vertical-align:6px;letter-spacing:.02em}
-.plan .more{padding:0 0 var(--s5)}
-.plan ul{list-style:none;display:grid;gap:var(--s2);margin-bottom:var(--s5)}
-.plan li{padding-left:var(--s5);position:relative;color:var(--text-2);font-size:16px}
-.plan li::before{content:'';position:absolute;left:0;top:.72em;width:12px;height:1.5px;background:var(--accent)}
-.plan.hot summary{background:linear-gradient(90deg,rgba(45,140,212,.14),transparent 80%);margin-inline:calc(-1 * var(--s4));padding-inline:var(--s4)}
+/* ===== PLANOS (seletor de dias) ===== */
+.count{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s6)}
+.count button{width:56px;height:56px;border-radius:50%;border:1.5px solid var(--rule);background:none;color:var(--text);font:400 28px/1 var(--f-display);cursor:pointer}
+.count button:hover{border-color:var(--text-2)}
+.count button[aria-pressed=true]{background:var(--sky);border-color:var(--sky);color:var(--navy-3)}
+.result{margin-top:var(--s6);display:grid;gap:var(--s5);max-width:760px}
+.result .nm{font:400 clamp(48px,10vw,72px)/1 var(--f-display);text-transform:uppercase;color:var(--sky)}
+.result .nm .tag{display:inline-block;font:700 12px/1 var(--f-text);background:var(--accent);color:#fff;padding:5px 8px;border-radius:3px;margin-left:var(--s3);vertical-align:12px;text-transform:none}
+.result .sub{color:var(--text-2);margin-top:var(--s1)}
+.week{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;list-style:none}
+.week li{display:grid;place-items:center;height:64px;border-radius:4px;background:var(--navy-2);color:#4F6578;font-weight:700;font-size:14px;transition:background .2s,color .2s}
+.week li.on{background:var(--text);color:var(--navy-3)}
+.result ul.inc{list-style:none;display:grid;gap:var(--s2)}
+.result ul.inc li{padding-left:var(--s5);position:relative;color:var(--text-2);font-size:16px}
+.result ul.inc li::before{content:'';position:absolute;left:0;top:.72em;width:12px;height:1.5px;background:var(--sky)}
+.result .btn{justify-self:start}
+.avulso{margin-top:var(--s5);color:var(--text-2);font-size:16px}
+.avulso a{color:var(--sky);font-weight:600}
 .online{margin-top:var(--s8);background:var(--navy-2);border-radius:6px;overflow:hidden;display:grid}
 .online .tx{padding:var(--s6) var(--s5);max-width:720px}
 .online h3{font:400 clamp(36px,7vw,52px)/1 var(--f-display);margin-bottom:var(--s3)}
@@ -175,7 +178,6 @@ h2{font:400 clamp(40px,8vw,72px)/.95 var(--f-display);letter-spacing:.01em;text-
 /* ===== CONTATO ===== */
 .contact{background:var(--navy-3);padding-block:var(--s9)}
 .contact h2{font-size:clamp(56px,14vw,128px)}
-.contact h2 em{font-style:normal;color:var(--accent-l)}
 .contact p strong{color:var(--text);font-weight:600}
 .contact p{color:var(--text-2);margin-top:var(--s4);max-width:44ch}
 .contact .ctas{display:flex;flex-wrap:wrap;gap:var(--s3);margin-top:var(--s6)}
@@ -198,14 +200,12 @@ footer{background:var(--navy-3);border-top:1px solid var(--rule);padding-block:v
 
 /* ===== ENTRADA SUAVE (só a capa) ===== */
 @media (prefers-reduced-motion:no-preference){
-  .hero-text{animation:rise .8s cubic-bezier(.22,.61,.36,1) both .1s}
   @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 }
 
 /* ===== TELAS MAIORES ===== */
 @media (min-width:760px){
   .creds li{grid-template-columns:200px minmax(0,1fr);gap:var(--s5)}
-  .nums{grid-template-columns:repeat(4,minmax(0,1fr))}
   .online .tx{padding:var(--s7)}
   footer{padding-bottom:var(--s7)}
   .foot{grid-template-columns:auto 1fr;align-items:center}
@@ -216,11 +216,6 @@ footer{background:var(--navy-3);border-top:1px solid var(--rule);padding-block:v
   .top{height:72px}
   .top nav{display:flex}
   .menu-btn{display:none}
-  .hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);min-height:100svh;align-items:end}
-  .hero-photo{aspect-ratio:auto;height:100%;max-height:none}
-  .hero-photo::after{background:linear-gradient(to right,transparent 60%,var(--navy-3) 100%)}
-  .hero-text{margin:0;padding:var(--s9) max(5vw,var(--s5)) var(--s9) var(--s7)}
-  .hero h1{font-size:clamp(88px,9vw,148px)}
   .about .cols{margin-top:var(--s7);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:var(--s8);align-items:start}
   .about .intro{margin-top:0}
   .about .creds{margin-top:0}
@@ -249,14 +244,12 @@ footer{background:var(--navy-3);border-top:1px solid var(--rule);padding-block:v
 <section class="hero" id="inicio">
   <figure class="hero-photo"><img src="retrato-capa.webp" alt="Giácomo Ponte sorrindo, de camisa polo cinza com o logo GP" width="900" height="900" fetchpriority="high"></figure>
   <div class="hero-text wrap">
-    <h1><span>Giácomo</span><span>Ponte</span></h1>
-    <p class="role">Personal trainer · Fortaleza, CE</p>
-    <p class="pitch"><strong>Treino individualizado para hipertrofia e emagrecimento.</strong> Presencial em Fortaleza ou online, de onde você estiver.</p>
+    <h1>Mais músculo. Menos achismo.</h1>
+    <p class="pitch">Treino individualizado para hipertrofia e emagrecimento, com alguém ao seu lado corrigindo cada repetição. Presencial em Fortaleza ou online.</p>
+    <p class="sig">Giácomo Ponte, personal trainer em Fortaleza (CREF 017390-G/CE)</p>
     <div class="ctas">
-      <a class="btn btn-main" href="https://wa.me/5585985177450?text=Ol%C3%A1%2C%20Gi%C3%A1como!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>
-        Falar no WhatsApp</a>
-      <a class="btn btn-line" href="#planos">Ver planos</a>
+      <a class="btn btn-wa" href="https://wa.me/5585985177450?text=Ol%C3%A1%2C%20Gi%C3%A1como!%20Vim%20pelo%20site%20e%20quero%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener">Falar no WhatsApp</a>
+      <a class="btn btn-line" href="#online">Consultoria online</a>
     </div>
   </div>
 </section>
@@ -264,15 +257,14 @@ footer{background:var(--navy-3);border-top:1px solid var(--rule);padding-block:v
 <!-- SOBRE -->
 <section class="about" id="sobre">
   <div class="wrap">
-    <p class="label">Sobre</p>
     <h2>Método, presença e ajuste fino.</h2>
     <div class="cols">
       <div>
-        <p class="intro">Cada treino parte do seu objetivo: <em>hipertrofia, emagrecimento, saúde ou consistência.</em></p>
+        <p class="intro">Cada treino parte do seu objetivo: hipertrofia, emagrecimento, saúde ou consistência.</p>
         <p class="body">Atendo em academia, de quem está começando a quem busca performance. Estou junto em cada sessão para ajustar, corrigir e garantir que o treino faça sentido.</p>
       </div>
       <ul class="creds">
-        <li><span class="k">Graduação</span><div><p class="v">Educação Física · UFC</p><p class="d">Universidade Federal do Ceará, 2023</p></div></li>
+        <li><span class="k">Graduação</span><div><p class="v">Educação Física, UFC</p><p class="d">Universidade Federal do Ceará, 2023</p></div></li>
         <li><span class="k">Pós-graduando</span><div><p class="v">Biomecânica, Musculação e Reabilitação Musculoesquelética</p></div></li>
         <li><span class="k">Pós-graduando</span><div><p class="v">Musculação e Periodização Avançada</p></div></li>
       </ul>
@@ -283,11 +275,11 @@ footer{background:var(--navy-3);border-top:1px solid var(--rule);padding-block:v
 <!-- FAIXA CREME -->
 <section class="cream" aria-label="Filosofia de trabalho">
   <div class="wrap">
-    <p class="quote">Não existe atalho.<br>Existe <em>método.</em></p>
+    <p class="quote">Não existe atalho.<br>Existe método.</p>
     <p class="quote-by">Giácomo Ponte</p>
     <div class="nums">
       <div><p class="n">20</p><p class="l">anos de vivência com musculação</p></div>
-      <div><p class="n">100<em>+</em></p><p class="l">alunos atendidos</p></div>
+      <div><p class="n">100+</p><p class="l">alunos atendidos</p></div>
     </div>
   </div>
 </section>
@@ -297,9 +289,8 @@ footer{background:var(--navy-3);border-top:1px solid var(--rule);padding-block:v
   <div class="wrap">
     <div class="head">
       <div>
-        <p class="label">Planos presenciais</p>
-        <h2>Frequência que cabe na sua rotina.</h2>
-        <p class="lead">De 1 a 5 vezes por semana, sozinho ou em dupla. Toque em um plano para ver o que está incluso.</p>
+        <h2>Quantos dias você treina?</h2>
+        <p class="lead">De 1 a 5 vezes por semana, sozinho ou em dupla. Escolha os dias por semana e veja o plano.</p>
       </div>
       <div>
         <div class="seg" role="group" aria-label="Formato do treino">
@@ -309,12 +300,18 @@ footer{background:var(--navy-3);border-top:1px solid var(--rule);padding-block:v
         <p class="seg-note" id="segNote" aria-live="polite">Treino só com você.</p>
       </div>
     </div>
-    <div class="plan-list" id="planList"></div>
+    <div class="count" role="group" aria-label="Dias por semana" id="count"></div>
+    <div class="result" aria-live="polite">
+      <div><p class="nm" id="pName"></p><p class="sub" id="pSub"></p></div>
+      <ul class="week" id="pWeek" aria-hidden="true"><li>Seg</li><li>Ter</li><li>Qua</li><li>Qui</li><li>Sex</li></ul>
+      <ul class="inc" id="pInc"></ul>
+      <a class="btn btn-main" href="#" id="pBtn"></a>
+    </div>
+    <p class="avulso">Prefere aulas pontuais, sem plano fixo? <a href="#" id="avulso">Pergunte pelo pacote avulso</a>.</p>
     <p class="duo"><strong>Modalidade Duo:</strong> qualquer plano presencial pode ser feito com um amigo, parceiro ou familiar. Custo reduzido, mesma atenção.</p>
 
     <article class="online" id="online">
       <div class="tx">
-        <p class="label">Consultoria online</p>
         <h3>Seu treino, onde você estiver.</h3>
         <p>Acompanhamento a distância com o mesmo critério do presencial.</p>
         <ul>
@@ -332,14 +329,13 @@ footer{background:var(--navy-3);border-top:1px solid var(--rule);padding-block:v
 <!-- CONTATO -->
 <section class="contact" id="contato">
   <div class="wrap">
-    <p class="label">Contato</p>
-    <h2>Vamos <em>começar?</em></h2>
-    <p><strong>Minha equipe faz o primeiro atendimento pelo WhatsApp</strong> e tira suas dúvidas sobre o personal presencial e a consultoria online.</p>
+    <h2>Vamos começar?</h2>
+    <p><strong>Me chama no WhatsApp</strong> e conta seu objetivo. Respondo suas dúvidas sobre o presencial e a consultoria online e marcamos sua avaliação.</p>
     <div class="ctas">
-      <a class="btn btn-main" href="https://wa.me/5585985177450?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Gi%C3%A1como%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener">Falar com a equipe</a>
+      <a class="btn btn-main" href="https://wa.me/5585985177450?text=Ol%C3%A1!%20Vim%20pelo%20site%20do%20Gi%C3%A1como%20e%20gostaria%20de%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener">Falar no WhatsApp</a>
       <a class="btn btn-line" href="https://instagram.com/giacomoponte" target="_blank" rel="noopener">Instagram @giacomoponte</a>
     </div>
-    <p class="phone">(85) 98517-7450 · Fortaleza, Ceará</p>
+    <p class="phone">(85) 98517-7450, Fortaleza, Ceará</p>
   </div>
 </section>
 </main>
@@ -365,23 +361,24 @@ const plans = [
   {n:'Performance', f:'3× / sem', s:'Periodização em ciclos', hot:true, i:['Avaliação e revisão periódica','Periodização em ciclos de 4 a 6 semanas','Ajustes técnicos em tempo real','Equilíbrio entre esforço e recuperação']},
   {n:'Transformação', f:'4× / sem', s:'Ficha periodizada e mais presença', i:['Avaliação e revisão periódica','Ficha periodizada','Quatro dias com acompanhamento presencial']},
   {n:'Elite', f:'5× / sem', s:'Alta performance, todos os dias úteis', i:['Avaliação e revisão trimestral','Ficha de alta performance','Ajuste técnico detalhado em cinco dias da semana']},
-  {n:'Pacote', f:'Avulso', s:'Aulas pontuais, sem plano fixo', i:['Aula a aula, sem compromisso mensal','Ideal para revisões pontuais de técnica','Flexível para qualquer nível']}
 ];
 let mod = 'Individual';
-const list = document.getElementById('planList');
-list.innerHTML = plans.map((p,k) => `
-  <details class="plan${p.hot?' hot':''}"${p.hot?' open':''}>
-    <summary><span class="nm">${p.n}${p.hot?'<span class="tag">Mais escolhido</span>':''}<span class="sub">${p.s}</span></span><span class="fq">${p.f}</span><span class="chev" aria-hidden="true"></span></summary>
-    <div class="more"><ul>${p.i.map(x=>`<li>${x}</li>`).join('')}</ul>
-    <a class="btn ${p.hot?'btn-main':'btn-line'}" href="#" data-plan="${p.n}">Escolher ${p.n}</a></div>
-  </details>`).join('');
-
-list.addEventListener('click', e => {
-  const a = e.target.closest('a[data-plan]'); if (!a) return;
-  e.preventDefault();
-  const t = encodeURIComponent('Olá, Giácomo! Tenho interesse no plano ' + a.dataset.plan + ' (' + mod + '). Vim pelo site.');
-  const w = window.open(WA + t, '_blank', 'noopener'); if (!w) location.href = WA + t;
-});
+const pick = (d) => {
+  const p = plans[d-1];
+  pName.innerHTML = p.n + (p.hot ? '<span class="tag">Mais escolhido</span>' : '');
+  pSub.textContent = p.s + ', ' + d + (d > 1 ? ' dias' : ' dia') + ' por semana';
+  pInc.innerHTML = p.i.map(x => `<li>${x}</li>`).join('');
+  pBtn.textContent = 'Quero o plano ' + p.n; pBtn.dataset.plan = p.n;
+  [...pWeek.children].forEach((li,k) => li.classList.toggle('on', k < d));
+  count.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', +b.dataset.d === d));
+};
+const count = document.getElementById('count');
+count.innerHTML = plans.map((p,k) => `<button type="button" data-d="${k+1}" aria-label="${k+1} ${k?'dias':'dia'} por semana">${k+1}</button>`).join('');
+count.addEventListener('click', e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.d); });
+pick(3);
+const openWA = msg => { const t = encodeURIComponent(msg); const w = window.open(WA + t, '_blank', 'noopener'); if (!w) location.href = WA + t; };
+pBtn.addEventListener('click', e => { e.preventDefault(); openWA('Olá, Giácomo! Tenho interesse no plano ' + pBtn.dataset.plan + ' (' + mod + '). Vim pelo site.'); });
+avulso.addEventListener('click', e => { e.preventDefault(); openWA('Olá, Giácomo! Quero saber sobre o pacote de aulas avulsas. Vim pelo site.'); });
 
 const note = document.getElementById('segNote');
 document.querySelectorAll('.seg button').forEach(b => b.addEventListener('click', () => {
